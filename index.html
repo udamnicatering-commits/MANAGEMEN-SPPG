@@ -1865,82 +1865,126 @@
         }
 
         async function simpanDataAplikasi() {
-            document.querySelectorAll('input').forEach(input => {
-                if (input.type !== 'file') input.setAttribute('value', input.value);
-            });
-            document.querySelectorAll('select').forEach(select => {
-                Array.from(select.options).forEach(opt => {
-                    if (opt.value === select.value) opt.setAttribute('selected', 'selected');
-                    else opt.removeAttribute('selected');
-                });
-            });
-            const dataSimpan = {
-                htmlPmSekolah: document.querySelector('#table-pm-sekolah tbody').innerHTML,
-                htmlPmB3: document.querySelector('#table-pm-b3 tbody').innerHTML,
-                htmlMasterSiswa: document.querySelector('#table-master-siswa tbody').innerHTML,
-                htmlMasterGuru: document.querySelector('#table-master-guru tbody').innerHTML,
-                htmlMasterPosyandu: document.querySelector('#table-master-posyandu tbody').innerHTML,
-                htmlPic: document.querySelector('#table-pic tbody').innerHTML,
-                htmlBast: document.getElementById('sheetsContainerBast').innerHTML,
-                htmlSj3b: document.getElementById('sheetsContainerSj3b').innerHTML,
-                htmlSjSekolah: document.getElementById('sheetsContainerSjSekolah').innerHTML,
-                htmlMenuSekolah: document.querySelector('#table-menu-sekolah tbody').innerHTML,
-                htmlMenuBalita: document.querySelector('#table-menu-balita tbody').innerHTML,
-                htmlMenuBumil: document.querySelector('#table-menu-bumil tbody').innerHTML,
-                htmlKalkBahan: document.querySelector('#table-kalkulator-bahan tbody').innerHTML,
-                htmlFormPenerimaan: document.getElementById('sheetsContainerFormPenerimaan').innerHTML,
-                labelUrlQr: document.getElementById('inputUrlQr').value,
-                appLogo: localStorage.getItem('sppg_app_logo') || '',
-                bgnLogo: localStorage.getItem('sppg_bgn_logo') || ''
-            };
-            localStorage.setItem('sppg_sukaraja_data_v37', JSON.stringify(dataSimpan));
-
-            const scriptUrl = getAppsScriptUrl();
-            if (!scriptUrl) {
-                updateCloudBadge('local', 'Tersimpan Lokal');
-                alert('✅ Data berhasil disimpan di perangkat!');
-                return;
-            }
-
-            updateCloudBadge('syncing', 'Menyimpan ke Cloud...');
             try {
-                const response = await fetch(scriptUrl, {
-                    method: 'POST',
-                    body: JSON.stringify(dataSimpan)
+                document.querySelectorAll('input').forEach(input => {
+                    if (input.type !== 'file') input.setAttribute('value', input.value);
                 });
-                const result = await response.json();
-                if (result.status === 'success') {
-                    updateCloudBadge('online', 'Tersinkronisasi Cloud');
-                    alert('✅ Data Berhasil Disimpan ke Google Sheets (Cloud) & Perangkat!');
-                } else {
-                    throw new Error(result.message || 'Gagal menyimpan');
+                document.querySelectorAll('select').forEach(select => {
+                    Array.from(select.options).forEach(opt => {
+                        if (opt.value === select.value) opt.setAttribute('selected', 'selected');
+                        else opt.removeAttribute('selected');
+                    });
+                });
+
+                const getHtml = (sel) => {
+                    const el = document.querySelector(sel);
+                    return el ? el.innerHTML : '';
+                };
+                const getByIdHtml = (id) => {
+                    const el = document.getElementById(id);
+                    return el ? el.innerHTML : '';
+                };
+
+                const dataSimpan = {
+                    htmlPmSekolah: getHtml('#table-pm-sekolah tbody'),
+                    htmlPmB3: getHtml('#table-pm-b3 tbody'),
+                    htmlMasterSiswa: getHtml('#table-master-siswa tbody'),
+                    htmlMasterGuru: getHtml('#table-master-guru tbody'),
+                    htmlMasterPosyandu: getHtml('#table-master-posyandu tbody'),
+                    htmlPic: getHtml('#table-pic tbody'),
+                    htmlBast: getByIdHtml('sheetsContainerBast'),
+                    htmlSj3b: getByIdHtml('sheetsContainerSj3b'),
+                    htmlSjSekolah: getByIdHtml('sheetsContainerSjSekolah'),
+                    htmlMenuSekolah: getHtml('#table-menu-sekolah tbody'),
+                    htmlMenuBalita: getHtml('#table-menu-balita tbody'),
+                    htmlMenuBumil: getHtml('#table-menu-bumil tbody'),
+                    htmlKalkBahan: getHtml('#table-kalkulator-bahan tbody'),
+                    htmlFormPenerimaan: getByIdHtml('sheetsContainerFormPenerimaan'),
+                    labelUrlQr: document.getElementById('inputUrlQr') ? document.getElementById('inputUrlQr').value : '',
+                    appLogo: localStorage.getItem('sppg_app_logo') || '',
+                    bgnLogo: localStorage.getItem('sppg_bgn_logo') || ''
+                };
+
+                try {
+                    localStorage.setItem('sppg_sukaraja_data_v37', JSON.stringify(dataSimpan));
+                } catch (storageErr) {
+                    console.warn('Kapasitas localStorage penuh, mencoba simpan tanpa cache logo:', storageErr);
+                    const dataTanpaLogo = { ...dataSimpan, appLogo: '', bgnLogo: '' };
+                    try {
+                        localStorage.setItem('sppg_sukaraja_data_v37', JSON.stringify(dataTanpaLogo));
+                    } catch (e2) {
+                        console.warn('Gagal simpan ke localStorage:', e2);
+                    }
                 }
-            } catch (err) {
-                console.error('Error sync POST:', err);
-                updateCloudBadge('error', 'Gagal Sync (Lokal Aman)');
-                alert('⚠️ Data aman tersimpan di browser perangkat, namun gagal terkirim ke Google Sheets. Periksa koneksi internet atau URL Apps Script.');
+
+                const scriptUrl = getAppsScriptUrl();
+                if (!scriptUrl) {
+                    updateCloudBadge('local', 'Tersimpan Lokal');
+                    alert('✅ Data berhasil disimpan di perangkat!');
+                    return;
+                }
+
+                updateCloudBadge('syncing', 'Menyimpan ke Cloud...');
+                try {
+                    const response = await fetch(scriptUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(dataSimpan)
+                    });
+                    const textRes = await response.text();
+                    let result = {};
+                    try {
+                        result = JSON.parse(textRes);
+                    } catch (parseErr) {
+                        if (response.ok) result = { status: 'success' };
+                        else throw new Error('Respon server tidak valid');
+                    }
+
+                    if (result.status === 'success') {
+                        updateCloudBadge('online', 'Tersinkronisasi Cloud');
+                        alert('✅ Data Berhasil Disimpan ke Google Sheets (Cloud) & Perangkat!');
+                    } else {
+                        throw new Error(result.message || 'Gagal menyimpan');
+                    }
+                } catch (err) {
+                    console.error('Error sync POST:', err);
+                    updateCloudBadge('error', 'Gagal Sync (Lokal Aman)');
+                    alert('⚠️ Data aman tersimpan di browser perangkat, namun gagal terkirim ke Google Sheets. Periksa koneksi internet atau URL Apps Script.');
+                }
+            } catch (fatalErr) {
+                console.error('Fatal error saat menyimpan:', fatalErr);
+                alert('❌ Terjadi kesalahan saat memproses data: ' + fatalErr.message);
             }
         }
 
         function terapkanDataKeTampilan(parsed) {
             if (!parsed) return;
-            if (parsed.htmlPmSekolah) document.querySelector('#table-pm-sekolah tbody').innerHTML = parsed.htmlPmSekolah;
-            if (parsed.htmlPmB3) document.querySelector('#table-pm-b3 tbody').innerHTML = parsed.htmlPmB3;
-            if (parsed.htmlMasterSiswa) document.querySelector('#table-master-siswa tbody').innerHTML = parsed.htmlMasterSiswa;
-            if (parsed.htmlMasterGuru) document.querySelector('#table-master-guru tbody').innerHTML = parsed.htmlMasterGuru;
-            if (parsed.htmlMasterPosyandu) document.querySelector('#table-master-posyandu tbody').innerHTML = parsed.htmlMasterPosyandu;
-            if (parsed.htmlPic) document.querySelector('#table-pic tbody').innerHTML = parsed.htmlPic;
-            if (parsed.htmlBast) document.getElementById('sheetsContainerBast').innerHTML = parsed.htmlBast;
-            if (parsed.htmlSj3b) document.getElementById('sheetsContainerSj3b').innerHTML = parsed.htmlSj3b;
-            if (parsed.htmlSjSekolah) document.getElementById('sheetsContainerSjSekolah').innerHTML = parsed.htmlSjSekolah;
-            if (parsed.htmlMenuSekolah) document.querySelector('#table-menu-sekolah tbody').innerHTML = parsed.htmlMenuSekolah;
-            if (parsed.htmlMenuBalita) document.querySelector('#table-menu-balita tbody').innerHTML = parsed.htmlMenuBalita;
-            if (parsed.htmlMenuBumil) document.querySelector('#table-menu-bumil tbody').innerHTML = parsed.htmlMenuBumil;
-            if (parsed.htmlKalkBahan) document.querySelector('#table-kalkulator-bahan tbody').innerHTML = parsed.htmlKalkBahan;
-            if (parsed.htmlFormPenerimaan) document.getElementById('sheetsContainerFormPenerimaan').innerHTML = parsed.htmlFormPenerimaan;
+            const setHtml = (sel, val) => {
+                const el = document.querySelector(sel);
+                if (el && val) el.innerHTML = val;
+            };
+            const setByIdHtml = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val) el.innerHTML = val;
+            };
+
+            setHtml('#table-pm-sekolah tbody', parsed.htmlPmSekolah);
+            setHtml('#table-pm-b3 tbody', parsed.htmlPmB3);
+            setHtml('#table-master-siswa tbody', parsed.htmlMasterSiswa);
+            setHtml('#table-master-guru tbody', parsed.htmlMasterGuru);
+            setHtml('#table-master-posyandu tbody', parsed.htmlMasterPosyandu);
+            setHtml('#table-pic tbody', parsed.htmlPic);
+            setByIdHtml('sheetsContainerBast', parsed.htmlBast);
+            setByIdHtml('sheetsContainerSj3b', parsed.htmlSj3b);
+            setByIdHtml('sheetsContainerSjSekolah', parsed.htmlSjSekolah);
+            setHtml('#table-menu-sekolah tbody', parsed.htmlMenuSekolah);
+            setHtml('#table-menu-balita tbody', parsed.htmlMenuBalita);
+            setHtml('#table-menu-bumil tbody', parsed.htmlMenuBumil);
+            setHtml('#table-kalkulator-bahan tbody', parsed.htmlKalkBahan);
+            setByIdHtml('sheetsContainerFormPenerimaan', parsed.htmlFormPenerimaan);
             if (parsed.labelUrlQr) {
                 let inputUrl = document.getElementById('inputUrlQr');
-                if(inputUrl) inputUrl.value = parsed.labelUrlQr;
+                if (inputUrl) inputUrl.value = parsed.labelUrlQr;
             }
             if (parsed.appLogo) applyAppLogo(parsed.appLogo);
             if (parsed.bgnLogo) applyBgnLogo(parsed.bgnLogo);
@@ -1968,7 +2012,9 @@
                 const result = await response.json();
                 if (result.status === 'success' && result.data) {
                     terapkanDataKeTampilan(result.data);
-                    localStorage.setItem('sppg_sukaraja_data_v37', JSON.stringify(result.data));
+                    try {
+                        localStorage.setItem('sppg_sukaraja_data_v37', JSON.stringify(result.data));
+                    } catch (e) {}
                     sinkronkanDataDropdown();
                     hitungTotalPmSekolah();
                     hitungTotalB3();
