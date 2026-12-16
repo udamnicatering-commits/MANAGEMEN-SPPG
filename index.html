@@ -1544,6 +1544,8 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             cekStatusLogin();
+            initPhotoGrid('sheet-1');
+            initPhotoGridBahan('sheet-bahan-1');
             muatDataAplikasi();
             sinkronkanDataDropdown();
             updateDropdownInstansi('siswa');
@@ -1552,8 +1554,6 @@
             hitungTotalPmSekolah();
             hitungTotalB3();
             perbaruiNomorPic();
-            initPhotoGrid('sheet-1');
-            initPhotoGridBahan('sheet-bahan-1');
             
             for(let i=1; i<=8; i++) {
                 let box = document.getElementById('label-box-' + i);
@@ -1895,6 +1895,10 @@
                     htmlBast: getByIdHtml('sheetsContainerBast'),
                     htmlSj3b: getByIdHtml('sheetsContainerSj3b'),
                     htmlSjSekolah: getByIdHtml('sheetsContainerSjSekolah'),
+                    htmlDokDistribusi: getByIdHtml('sheetsContainer'),
+                    htmlDokBahan: getByIdHtml('sheetsContainerBahan'),
+                    titleDateDistribusi: document.getElementById('globalTitleDate') ? document.getElementById('globalTitleDate').value : '',
+                    titleDateBahan: document.getElementById('globalTitleDateBahan') ? document.getElementById('globalTitleDateBahan').value : '',
                     htmlMenuSekolah: getHtml('#table-menu-sekolah tbody'),
                     htmlMenuBalita: getHtml('#table-menu-balita tbody'),
                     htmlMenuBumil: getHtml('#table-menu-bumil tbody'),
@@ -1908,10 +1912,10 @@
                 try {
                     localStorage.setItem('sppg_sukaraja_data_v37', JSON.stringify(dataSimpan));
                 } catch (storageErr) {
-                    console.warn('Kapasitas localStorage penuh, mencoba simpan tanpa cache logo:', storageErr);
-                    const dataTanpaLogo = { ...dataSimpan, appLogo: '', bgnLogo: '' };
+                    console.warn('Kapasitas localStorage penuh, mencoba simpan tanpa foto/logo:', storageErr);
+                    const dataRingan = { ...dataSimpan, appLogo: '', bgnLogo: '', htmlDokDistribusi: '', htmlDokBahan: '' };
                     try {
-                        localStorage.setItem('sppg_sukaraja_data_v37', JSON.stringify(dataTanpaLogo));
+                        localStorage.setItem('sppg_sukaraja_data_v37', JSON.stringify(dataRingan));
                     } catch (e2) {
                         console.warn('Gagal simpan ke localStorage:', e2);
                     }
@@ -1977,6 +1981,16 @@
             setByIdHtml('sheetsContainerBast', parsed.htmlBast);
             setByIdHtml('sheetsContainerSj3b', parsed.htmlSj3b);
             setByIdHtml('sheetsContainerSjSekolah', parsed.htmlSjSekolah);
+            setByIdHtml('sheetsContainer', parsed.htmlDokDistribusi);
+            setByIdHtml('sheetsContainerBahan', parsed.htmlDokBahan);
+            if (parsed.titleDateDistribusi) {
+                let elD = document.getElementById('globalTitleDate');
+                if (elD) elD.value = parsed.titleDateDistribusi;
+            }
+            if (parsed.titleDateBahan) {
+                let elB = document.getElementById('globalTitleDateBahan');
+                if (elB) elB.value = parsed.titleDateBahan;
+            }
             setHtml('#table-menu-sekolah tbody', parsed.htmlMenuSekolah);
             setHtml('#table-menu-balita tbody', parsed.htmlMenuBalita);
             setHtml('#table-menu-bumil tbody', parsed.htmlMenuBumil);
@@ -1988,6 +2002,10 @@
             }
             if (parsed.appLogo) applyAppLogo(parsed.appLogo);
             if (parsed.bgnLogo) applyBgnLogo(parsed.bgnLogo);
+
+            filterDataMasterByInstansi('siswa');
+            filterDataMasterByInstansi('guru');
+            filterDataMasterByInstansi('posyandu');
         }
 
         async function muatDataAplikasi() {
@@ -2799,15 +2817,28 @@
             if(e.target.files[0]) {
                 let reader = new FileReader();
                 reader.onload = ev => {
-                    let container = input.closest('div');
-                    let img = container.querySelector('img');
-                    let span = container.querySelector('span');
-                    let delBtn = container.querySelector('.btn-del-photo');
-                    img.src = ev.target.result;
-                    img.style.display = 'block';
-                    container.classList.add('has-photo');
-                    if(span) span.style.display = 'none';
-                    if(delBtn) delBtn.style.display = 'flex';
+                    let tempImg = new Image();
+                    tempImg.onload = () => {
+                        let canvas = document.createElement('canvas');
+                        let maxW = 500;
+                        let scale = tempImg.width > maxW ? maxW / tempImg.width : 1;
+                        canvas.width = tempImg.width * scale;
+                        canvas.height = tempImg.height * scale;
+                        let ctx = canvas.getContext('2d');
+                        ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
+                        let compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+
+                        let container = input.closest('div');
+                        let img = container.querySelector('img');
+                        let span = container.querySelector('span');
+                        let delBtn = container.querySelector('.btn-del-photo');
+                        img.src = compressedDataUrl;
+                        img.style.display = 'block';
+                        container.classList.add('has-photo');
+                        if(span) span.style.display = 'none';
+                        if(delBtn) delBtn.style.display = 'flex';
+                    };
+                    tempImg.src = ev.target.result;
                 };
                 reader.readAsDataURL(e.target.files[0]);
             }
