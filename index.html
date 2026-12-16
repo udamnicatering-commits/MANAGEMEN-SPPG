@@ -280,6 +280,20 @@
 </head>
 <body>
 
+    <!-- MODAL PENGATURAN URL APPS SCRIPT -->
+    <div id="cloudConfigModal" class="no-print" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); z-index:9998; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:#fff; width:100%; max-width:480px; padding:26px; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+            <h3 style="margin:0 0 8px 0; font-size:16px; font-weight:800; color:var(--primary-dark);">☁️ Koneksi Google Apps Script</h3>
+            <p style="margin:0 0 14px 0; font-size:11.5px; color:var(--text-muted); line-height:1.5;">URL Web App dari Google Apps Script Anda sudah terhubung. Anda dapat mengubahnya kapan saja di bawah ini.</p>
+            <label style="display:block; font-weight:700; font-size:11px; margin-bottom:6px;">URL WEB APP APPS SCRIPT (EXEC):</label>
+            <input type="url" id="inputAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%; padding:10px 12px; border:1px solid var(--border-color); border-radius:8px; font-family:inherit; font-size:12px; margin-bottom:16px; outline:none;">
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button onclick="tutupPengaturanCloud()" style="background:#e2e8f0; color:#334155; border:none; padding:9px 16px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">Batal</button>
+                <button onclick="simpanUrlAppsScript()" style="background:var(--primary-emerald); color:#fff; border:none; padding:9px 16px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">💾 Simpan & Hubungkan</button>
+            </div>
+        </div>
+    </div>
+
     <!-- LOGIN OVERLAY -->
     <div id="loginOverlay">
         <div class="login-card">
@@ -302,20 +316,6 @@
             <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-color); font-size: 10.5px; color: var(--text-muted);">
                 Info Akun Default:<br>
                 Username: <b>admin</b> | Password: <b>sppgsukaraja1</b>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL PENGATURAN URL APPS SCRIPT -->
-    <div id="cloudConfigModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); z-index:9998; align-items:center; justify-content:center; padding:20px;">
-        <div style="background:#fff; width:100%; max-width:480px; padding:26px; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
-            <h3 style="margin:0 0 8px 0; font-size:16px; font-weight:800; color:var(--primary-dark);">☁️ Koneksi Google Apps Script</h3>
-            <p style="margin:0 0 14px 0; font-size:11.5px; color:var(--text-muted); line-height:1.5;">Tempel URL Web App dari Google Apps Script Anda di bawah ini agar tombol <b>Simpan Data</b> otomatis menyinkronkan database ke Google Sheets.</p>
-            <label style="display:block; font-weight:700; font-size:11px; margin-bottom:6px;">URL WEB APP APPS SCRIPT (EXEC):</label>
-            <input type="url" id="inputAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%; padding:10px 12px; border:1px solid var(--border-color); border-radius:8px; font-family:inherit; font-size:12px; margin-bottom:16px; outline:none;">
-            <div style="display:flex; justify-content:flex-end; gap:8px;">
-                <button onclick="tutupPengaturanCloud()" style="background:#e2e8f0; color:#334155; border:none; padding:9px 16px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">Batal</button>
-                <button onclick="simpanUrlAppsScript()" style="background:var(--primary-emerald); color:#fff; border:none; padding:9px 16px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">💾 Simpan & Hubungkan</button>
             </div>
         </div>
     </div>
@@ -537,19 +537,19 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td rowspan="4" style="font-weight: bold; vertical-align: middle; background-color: #f8fafc;">TK/RA</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="RA AL-KHAERIYAH" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="60" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="6" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">66</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
+                                    <tr><td rowspan="4" style="font-weight: bold; vertical-align: middle; background-color: #f8fafc;">TK/RA</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="RA AL-KHAERIYAH NW RAJAK" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="60" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="6" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">66</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                     <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="TKN 1 PRAYA TIMUR" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="57" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="4" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">61</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                     <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="TKN 6 PRAYA TIMUR" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="59" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="4" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">63</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                     <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="TKN 7 PRAYA TIMUR" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="49" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="5" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">54</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                     <tr><td rowspan="2" style="font-weight: bold; vertical-align: middle; background-color: #f8fafc;">MI/SD</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="MI AL-KHAERIYAH NW RAJAK" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="165" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="19" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">184</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                     <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="SDN SONGKOK" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="163" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="14" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">177</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
-                                    <tr><td rowspan="4" style="font-weight: bold; vertical-align: middle; background-color: #f8fafc;">MTs/SMP</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="MTs AL KHAIRIYAH PUTRI" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="42" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="16" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">58</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
-                                    <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="MTs AL KHAIRIYAH PUTRA" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="53" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="18" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">71</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
+                                    <tr><td rowspan="4" style="font-weight: bold; vertical-align: middle; background-color: #f8fafc;">MTs/SMP</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="MTs AL KHAIRIYAH NW RAJAK PUTRI" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="42" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="16" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">58</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
+                                    <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="MTs AL KHAIRIYAH NW RAJAK PUTRA" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="53" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="18" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">71</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                     <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="SMP ISLAM WALIATALATTOP" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="41" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="13" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">54</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                     <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="SMPN 1 PRAYA TIMUR" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="586" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="48" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">634</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                     <tr><td rowspan="4" style="font-weight: bold; vertical-align: middle; background-color: #f8fafc;">MA/SMA</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="SMK NUR DHARMA HUSADA" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="82" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="14" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">96</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
-                                    <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="MA AL KHAIRIYAH PUTRI" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="26" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="18" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">44</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
-                                    <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="MA AL KHAIRIYAH PUTRA" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="38" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="17" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">55</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
+                                    <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="MA AL KHAIRIYAH NW RAJAK PUTRI" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="26" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="18" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">44</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
+                                    <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="MA AL KHAIRIYAH NW RAJAK PUTRA" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="38" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="17" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">55</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                     <tr><td style="text-align: left; padding-left: 10px;"><input type="text" value="SLB LOMBOK TENGAH" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="pm-siswa" value="91" oninput="hitungTotalPmSekolah()"></td><td><input type="number" class="pm-guru" value="28" oninput="hitungTotalPmSekolah()"></td><td class="pm-subtotal" style="font-weight: bold;">119</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPmSekolah(this)">Hapus</button></td></tr>
                                 </tbody>
                                 <tfoot>
@@ -583,12 +583,12 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td class="row-no-b3">1</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="SRIKANDI (SUKARAJA 1)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="32" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="9" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="16" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">57</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
-                                    <tr><td class="row-no-b3">2</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="MELATI (MONTONG BILE)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="45" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="8" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="16" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">69</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
-                                    <tr><td class="row-no-b3">3</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="MEKAR SARI (KARANG KATON)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="37" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="15" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="6" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">58</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
-                                    <tr><td class="row-no-b3">4</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="MEKAR JAYA (RAJEK)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="17" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="12" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="7" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">36</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
-                                    <tr><td class="row-no-b3">5</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="SEKAR WANGI (SONGKOK)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="34" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="13" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="4" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">51</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
-                                    <tr><td class="row-no-b3">6</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="SENANDUNG RIA (SELANDUNG)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="29" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="3" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="7" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">39</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
+                                    <tr><td class="row-no-b3">1</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="SRIKANDI (SUKARAJA 1)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="35" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="3" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="18" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">56</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
+                                    <tr><td class="row-no-b3">2</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="MELATI (MONTONG BILE)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="47" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="6" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="19" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">72</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
+                                    <tr><td class="row-no-b3">3</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="MEKAR SARI (KARANG KATON)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="46" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="3" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="7" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">56</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
+                                    <tr><td class="row-no-b3">4</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="MEKAR JAYA (RAJEK)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="18" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="5" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="13" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">36</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
+                                    <tr><td class="row-no-b3">5</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="SEKAR WANGI (SONGKOK)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="34" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="1" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="13" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">48</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
+                                    <tr><td class="row-no-b3">6</td><td style="text-align: left; padding-left: 10px;"><input type="text" value="SENANDUNG RIA (SELANDUNG)" style="text-align: left;" oninput="sinkronkanDataDropdown()"></td><td><input type="number" class="b3-balita" value="29" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-bumil" value="2" oninput="hitungTotalB3()"></td><td><input type="number" class="b3-busui" value="8" oninput="hitungTotalB3()"></td><td class="b3-subtotal" style="font-weight: bold;">39</td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisB3(this)">Hapus</button></td></tr>
                                 </tbody>
                                 <tfoot>
                                     <tr style="background-color: #fef08a; font-weight: bold;">
@@ -606,7 +606,7 @@
 
                         <div style="background-color: #fef08a; border: 2px solid #ca8a04; border-radius: 8px; padding: 16px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
                             <div><span style="font-size: 14px; font-weight: 800; color: #854d0e; text-transform: uppercase;">GRAND TOTAL PENERIMA MANFAAT:</span></div>
-                            <div style="font-size: 28px; font-weight: 900; color: #854d0e;" id="grand-total-pm">2,046</div>
+                            <div style="font-size: 28px; font-weight: 900; color: #854d0e;" id="grand-total-pm">2,049</div>
                         </div>
                     </div>
                 </div>
@@ -812,12 +812,12 @@
                                     <tr><td class="row-no-pic">4</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="TKN 7 PRAYA TIMUR" style="text-align: left;"></td><td><input type="text" value="LAILI SURIANI"></td><td><input type="text" value="470601006934536"></td><td><input type="text" value="LAILI SURIANI"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
                                     <tr><td class="row-no-pic">5</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="MI AL-KHAERIYAH NW RAJAK" style="text-align: left;"></td><td><input type="text" value="MUHAMMAD YASIN"></td><td><input type="text" value="470601032288539"></td><td><input type="text" value="MUHAMMAD YASIN"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
                                     <tr><td class="row-no-pic">6</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="SDN SONGKOK" style="text-align: left;"></td><td><input type="text" value="NURUL HIDAYAT"></td><td><input type="text" value="470601017836501"></td><td><input type="text" value="NURUL HIDAYAT"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
-                                    <tr><td class="row-no-pic">7</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="MTS AL KHAIRIYAH NW PUTRA" style="text-align: left;"></td><td><input type="text" value="IKHWAN AFRIYANDI"></td><td><input type="text" value="470601030500537"></td><td><input type="text" value="IKHWAN AFRIYANDI"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
+                                    <tr><td class="row-no-pic">7</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="MTS AL KHAIRIYAH NW RAJAK PUTRA" style="text-align: left;"></td><td><input type="text" value="IKHWAN AFRIYANDI"></td><td><input type="text" value="470601030500537"></td><td><input type="text" value="IKHWAN AFRIYANDI"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
                                     <tr><td class="row-no-pic">8</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="MTs AL KHAIRIYAH NW RAJAK PUTRI" style="text-align: left;"></td><td><input type="text" value="JAELANI"></td><td><input type="text" value="470601002007531"></td><td><input type="text" value="MUNAWIR DARWIS"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
                                     <tr><td class="row-no-pic">9</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="SMPN 1 PRAYA TIMUR" style="text-align: left;"></td><td><input type="text" value="MARIANI"></td><td><input type="text" value="470601016517536"></td><td><input type="text" value="MARIANI"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
                                     <tr><td class="row-no-pic">10</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="SMP ISLAM PLUS WALIATALATTOP" style="text-align: left;"></td><td><input type="text" value="SANDRIYANI"></td><td><input type="text" value="111201036009503"></td><td><input type="text" value="SANDRIYANI"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
                                     <tr><td class="row-no-pic">11</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="SMK NUR DHARMA HUSADA" style="text-align: left;"></td><td><input type="text" value="SANDRIYANI"></td><td><input type="text" value="111201036009503"></td><td><input type="text" value="SANDRIYANI"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
-                                    <tr><td class="row-no-pic">12</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="MA AL KHAIRIYAH NW RAJAK PITRI" style="text-align: left;"></td><td><input type="text" value="SHOLIHIN"></td><td><input type="text" value="470601034505539"></td><td><input type="text" value="SHOLIHIN"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
+                                    <tr><td class="row-no-pic">12</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="MA AL KHAIRIYAH NW RAJAK PUTRI" style="text-align: left;"></td><td><input type="text" value="SHOLIHIN"></td><td><input type="text" value="470601034505539"></td><td><input type="text" value="SHOLIHIN"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
                                     <tr><td class="row-no-pic">13</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="MA AL KHAIRIYAH NW RAJAK PUTRA" style="text-align: left;"></td><td><input type="text" value="M. ABDUL AZIZ"></td><td><input type="text" value="470601018463505"></td><td><input type="text" value="M. ABDUL AZIZ"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
                                     <tr><td class="row-no-pic">14</td><td style="text-align: left; padding-left: 8px;"><input type="text" value="SLB PRAYA TIMUR" style="text-align: left;"></td><td><input type="text" value="ADISTA VANKA AYUNI"></td><td><input type="text" value="019101085332508"></td><td><input type="text" value="ADISTA VANKA AYUNI"></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisPic(this)">Hapus</button></td></tr>
                                 </tbody>
@@ -834,7 +834,8 @@
                         <div class="btn-group">
                             <button class="btn-save" onclick="simpanDataAplikasi()">💾 Simpan Data</button>
                             <button class="btn-wa" onclick="kirimWhatsAppBast(this)">📱 Kirim ke WA</button>
-                            <button class="btn-add-page" onclick="tambahHalamanBast()">+ Buat Halaman Baru</button>
+                            <button class="btn-add-page" onclick="buatSemuaBastOtomatis()" style="background-color: #7c3aed;">⚡ Buat Semua BAST Otomatis (Sekolah & Posyandu)</button>
+                            <button class="btn-add-page" onclick="tambahHalamanBast()">+ Tambah 1 Halaman</button>
                             <button onclick="window.print()">🖨️ Cetak Berita Acara</button>
                         </div>
                     </div>
@@ -854,7 +855,7 @@
                             </div>
 
                             <div class="title">BERITA ACARA SERAH TERIMA MBG</div>
-                            <div class="nomor-surat">Nomor : <input type="text" class="input-nomor" value="...../BA/DY-U.AC/IX/2026"></div>
+                            <div class="nomor-surat">Nomor : <input type="text" class="input-nomor" value="...../BA/DY-U.AC/XII/2026"></div>
 
                             <div class="paragraf">
                                 Pada hari ini <input type="text" class="auto-hari" style="width:75px; border:none; border-bottom:1px dotted #000; text-align:center; background:transparent;" /> Tanggal <input type="text" class="auto-tanggal" style="width:50px; border:none; border-bottom:1px dotted #000; text-align:center; background:transparent;" /> Bulan <input type="text" class="auto-bulan" style="width:100px; border:none; border-bottom:1px dotted #000; text-align:center; background:transparent;" /> Tahun <input type="text" class="auto-tahun" style="width:60px; border:none; border-bottom:1px dotted #000; text-align:center; background:transparent;" /> di, 
@@ -904,14 +905,15 @@
                 <!-- ==================== MODUL TRANSAKSI 2: SURAT JALAN 3B ==================== -->
                 <div id="modul-sj3b" class="tab-module">
                     <div class="control-panel">
-                        <div><strong>MODUL SURAT JALAN POSYANDU (3B)</strong></div>
-                        <div class="btn-group">
-                            <button class="btn-save" onclick="simpanDataAplikasi()">💾 Simpan Data</button>
-                            <button class="btn-wa" onclick="kirimWhatsAppSj(this)">📱 Kirim ke WA</button>
-                            <button class="btn-add-page" onclick="tambahHalamanSj3b()">+ Buat Halaman Baru</button>
-                            <button onclick="window.print()">🖨️ Cetak Semua Surat</button>
-                        </div>
-                    </div>
+						<div><strong>MODUL SURAT JALAN POSYANDU (3B)</strong></div>
+						<div class="btn-group">
+							<button class="btn-save" onclick="simpanDataAplikasi()">💾 Simpan Data</button>
+							<button class="btn-wa" onclick="kirimWhatsAppSj(this)">📱 Kirim ke WA</button>
+							<button class="btn-add-page" onclick="buatSemuaSj3bOtomatis()" style="background-color: #7c3aed;">⚡ Buat Semua SJ 3B Otomatis</button>
+							<button class="btn-add-page" onclick="tambahHalamanSj3b()">+ Buat Halaman Baru</button>
+							<button onclick="window.print()">🖨️ Cetak Semua Surat</button>
+						</div>
+					</div>
 
                     <div id="sheetsContainerSj3b">
                         <div class="sheet" id="sheet-sj3b-1">
@@ -931,7 +933,7 @@
                                 <tr>
                                     <td style="width: 15%;">Kepada Posyandu</td><td style="width: 2%;">:</td>
                                     <td style="width: 38%;"><select class="select-posyandu" onchange="updateDataPosyandu(this)" style="font-weight: bold; width: 100%; border: none; border-bottom: 1px dotted #000; background: transparent;"></select></td>
-                                    <td style="width: 15%;">Nomor Surat</td><td style="width: 2%;">:</td><td style="width: 28%;"><input type="text" class="input-nomor" value="...../BA/DY-U.AC/IX/2026"></td>
+                                    <td style="width: 15%;">Nomor Surat</td><td style="width: 2%;">:</td><td style="width: 28%;"><input type="text" class="input-nomor" value="...../BA/DY-U.AC/XII/2026"></td>
                                 </tr>
                                 <tr>
                                     <td>Waktu Pengiriman</td><td>:</td><td><input type="text" class="input-waktu" value="08.00 WITA"></td>
@@ -940,11 +942,11 @@
                                 <tr>
                                     <td>Driver</td><td>:</td>
                                     <td colspan="4">
-                                        <select class="select-driver" style="font-weight: bold; width: 50%;">
-                                            <option value="" disabled selected>-- Pilih Driver --</option>
-                                            <option value="SAEFULLAH & M.IZZUDDIN LUTHFI">SAEFULLAH & M.IZZUDDIN LUTHFI</option>
-                                            <option value="MAHNAN & MUHAMMAD IZZUDIN">MAHNAN & MUHAMMAD IZZUDIN</option>
-                                        </select>
+                                        <select class="select-driver" style="font-weight: bold; width: 60%;">
+											<option value="" disabled selected>-- Pilih Driver --</option>
+											<option value="SAEFULLAH & ALAMSYAH">SAEFULLAH & ALAMSYAH</option>
+											<option value="MUHAMMAD IZZUDIN & MAHNAN">MUHAMMAD IZZUDIN & MAHNAN</option>
+										</select>
                                     </td>
                                 </tr>
                             </table>
@@ -1017,14 +1019,15 @@
                 <!-- ==================== MODUL TRANSAKSI 3: SURAT JALAN SEKOLAH ==================== -->
                 <div id="modul-sjsekolah" class="tab-module">
                     <div class="control-panel">
-                        <div><strong>MODUL SURAT JALAN SEKOLAH / MADRASAH</strong></div>
-                        <div class="btn-group">
-                            <button class="btn-save" onclick="simpanDataAplikasi()">💾 Simpan Data</button>
-                            <button class="btn-wa" onclick="kirimWhatsAppSj(this)">📱 Kirim ke WA</button>
-                            <button class="btn-add-page" onclick="tambahHalamanSjSekolah()">+ Buat Halaman Baru</button>
-                            <button onclick="window.print()">🖨️ Cetak Surat Jalan Sekolah</button>
-                        </div>
-                    </div>
+						<div><strong>MODUL SURAT JALAN SEKOLAH / MADRASAH</strong></div>
+						<div class="btn-group">
+							<button class="btn-save" onclick="simpanDataAplikasi()">💾 Simpan Data</button>
+							<button class="btn-wa" onclick="kirimWhatsAppSj(this)">📱 Kirim ke WA</button>
+							<button class="btn-add-page" onclick="buatSemuaSjSekolahOtomatis()" style="background-color: #7c3aed;">⚡ Buat Semua SJ Sekolah Otomatis</button>
+							<button class="btn-add-page" onclick="tambahHalamanSjSekolah()">+ Buat Halaman Baru</button>
+							<button onclick="window.print()">🖨️ Cetak Surat Jalan Sekolah</button>
+						</div>
+					</div>
 
                     <div id="sheetsContainerSjSekolah">
                         <div class="sheet" id="sheet-sjsek-1">
@@ -1044,7 +1047,7 @@
                                 <tr>
                                     <td style="width: 15%;">Kepada Sekolah</td><td>:</td>
                                     <td style="width: 43%;"><select class="select-sekolah-sj" onchange="autofillPorsiSjSekolah(this)" style="font-weight: bold; width: 100%; border: none; border-bottom: 1px dotted #000; background: transparent;"></select></td>
-                                    <td style="width: 15%;">Nomor Surat</td><td>:</td><td style="width: 23%;"><input type="text" class="input-nomor" value="...../BA/DY-U.AC/IX/2026"></td>
+                                    <td style="width: 15%;">Nomor Surat</td><td>:</td><td style="width: 23%;"><input type="text" class="input-nomor" value="...../BA/DY-U.AC/XII/2026"></td>
                                 </tr>
                                 <tr>
                                     <td>Waktu Pengiriman</td><td>:</td><td><input type="text" class="input-waktu" value="08.00 WITA"></td>
@@ -1053,11 +1056,11 @@
                                 <tr>
                                     <td>Driver</td><td>:</td>
                                     <td>
-                                        <select class="select-driver" style="font-weight: bold;">
-                                            <option value="" disabled selected>-- Pilih Driver --</option>
-                                            <option value="SAEFULLAH & M.IZZUDDIN LUTHFI">SAEFULLAH & M.IZZUDDIN LUTHFI</option>
-                                            <option value="MAHNAN & MUHAMMAD IZZUDIN">MAHNAN & MUHAMMAD IZZUDIN</option>
-                                        </select>
+                                        <select class="select-driver" style="font-weight: bold; width: 60%;">
+											<option value="" disabled selected>-- Pilih Driver --</option>
+											<option value="SAEFULLAH & ALAMSYAH">SAEFULLAH & ALAMSYAH</option>
+											<option value="MUHAMMAD IZZUDIN & MAHNAN">MUHAMMAD IZZUDIN & MAHNAN</option>
+										</select>
                                     </td>
                                 </tr>
                             </table>
@@ -1117,7 +1120,7 @@
                         <div class="control-group"><strong>Dokumentasi Distribusi SPPG Sukaraja 1</strong></div>
                         <div class="control-group" style="display: flex; align-items: center; gap: 8px;">
                             <label><strong>Judul Tanggal:</strong></label>
-                            <input type="text" id="globalTitleDate" value="TANGGAL 18 SEPTEMBER 2026" oninput="updateAllTitles(this.value)" style="padding: 7px 12px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 8px; width: 230px; font-family: inherit; outline: none; background: #fff;">
+                            <input type="text" id="globalTitleDate" value="TANGGAL 14 DESEMBER 2026" oninput="updateAllTitles(this.value)" style="padding: 7px 12px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 8px; width: 230px; font-family: inherit; outline: none; background: #fff;">
                         </div>
                         <div class="btn-group">
                             <button class="btn-save" onclick="simpanDataAplikasi()">💾 Simpan Data</button>
@@ -1140,7 +1143,7 @@
                                 <p>Jl. Guru Halimah No.48 Desa Sukaraja Kec. Praya Timur Kab. Lombok Tengah</p>
                             </div>
                             <div class="doc-title" style="text-align: center; font-weight: 800; font-size: 13px; margin: 10px 0 12px 0; text-transform: uppercase; border: 1.5px solid #000; padding: 6px; background-color: #f8fafc;">
-                                DOKUMENTASI DISTRIBUSI <span class="title-date-text">TANGGAL 18 SEPTEMBER 2026</span>
+                                DOKUMENTASI DISTRIBUSI <span class="title-date-text">TANGGAL 14 DESEMBER 2026</span>
                             </div>
                             <div class="photo-grid" id="photoGrid-sheet-1" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px;"></div>
                         </div>
@@ -1153,7 +1156,7 @@
                         <div><strong>DOKUMENTASI PENERIMAAN BAHAN BAKU</strong></div>
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <label><strong>Judul Tanggal:</strong></label>
-                            <input type="text" id="globalTitleDateBahan" value="TANGGAL 18 SEPTEMBER 2026" oninput="updateAllTitlesBahan(this.value)" style="padding: 7px 12px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 8px; width: 230px; font-family: inherit; outline: none; background: #fff;">
+                            <input type="text" id="globalTitleDateBahan" value="TANGGAL 14 DESEMBER 2026" oninput="updateAllTitlesBahan(this.value)" style="padding: 7px 12px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 8px; width: 230px; font-family: inherit; outline: none; background: #fff;">
                         </div>
                         <div class="btn-group">
                             <button class="btn-save" onclick="simpanDataAplikasi()">💾 Simpan Data</button>
@@ -1176,7 +1179,7 @@
                                 <p>Jl. Guru Halimah No.48 Desa Sukaraja Kec. Praya Timur Kab. Lombok Tengah</p>
                             </div>
                             <div class="doc-title-bahan" style="text-align: center; font-weight: 800; font-size: 13px; margin: 10px 0 12px 0; text-transform: uppercase; border: 1.5px solid #000; padding: 6px; background-color: #f8fafc;">
-                                DOKUMENTASI PENERIMAAN BAHAN <span class="title-date-text-bahan">TANGGAL 18 SEPTEMBER 2026</span>
+                                DOKUMENTASI PENERIMAAN BAHAN <span class="title-date-text-bahan">14 DESEMBER 2026</span>
                             </div>
                             <div class="photo-grid-bahan" id="photoGrid-bahan-1" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px;"></div>
                         </div>
@@ -1479,11 +1482,11 @@
                             <table class="info-table" style="margin-top: 15px;">
                                 <tr>
                                     <td style="width: 15%;">Hari / Tanggal</td><td style="width: 2%;">:</td><td style="width: 33%;"><input type="text" class="input-tgl-terima auto-tanggal-full" value=""></td>
-                                    <td style="width: 15%;">Jam Penerimaan</td><td style="width: 2%;">:</td><td style="width: 33%;"><input type="text" value="07.30 WITA"></td>
+                                    <td style="width: 15%;">Jam Penerimaan</td><td style="width: 2%;">:</td><td style="width: 33%;"><input type="text" value="16.00 WITA"></td>
                                 </tr>
                             </table>
 
-                            <p style="font-weight: bold; margin: 15px 0 5px 0;">TABEL INSPEKSI FISIK & KUANTITAS BAHAN (20 BARIS)</p>
+                            <p style="font-weight: bold; margin: 15px 0 5px 0;">TABEL INSPEKSI FISIK & KUANTITAS BAHAN</p>
                             <div class="table-responsive">
                                 <table class="data-table" id="table-form-penerimaan-1">
                                     <thead>
@@ -1494,11 +1497,11 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr><td class="row-no-penerimaan">1</td><td><input type="text" value="CV. Pangan Utama" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Beras Premium Bersih" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="245.52"></td><td><input type="text" value="Kg"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
-                                        <tr><td class="row-no-penerimaan">2</td><td><input type="text" value="Supplier Pasar Lokal" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Daging Ayam Broiler Segar" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="173.91"></td><td><input type="text" value="Kg"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
-                                        <tr><td class="row-no-penerimaan">3</td><td><input type="text" value="Petani Sayur Sukaraja" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Sayuran Hijau (Bayam & Wortel)" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="153.45"></td><td><input type="text" value="Kg"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
-                                        <tr><td class="row-no-penerimaan">4</td><td><input type="text" value="Distributor Sembako" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Minyak Goreng Kemasan" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="40.92"></td><td><input type="text" value="Liter"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
-                                        <tr><td class="row-no-penerimaan">5</td><td><input type="text" value="Pasar Tradisional Praya" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Bumbu Dapur & Rempah Pilihan" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="30.69"></td><td><input type="text" value="Kg"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
+                                        <tr><td class="row-no-penerimaan">1</td><td><input type="text" value="UD. JAYA RIZKI" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Beras Premium Bersih" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="245.52"></td><td><input type="text" value="Kg"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
+                                        <tr><td class="row-no-penerimaan">2</td><td><input type="text" value="UD. MUKTI MAKMUR" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Daging Ayam Broiler Segar" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="173.91"></td><td><input type="text" value="Kg"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
+                                        <tr><td class="row-no-penerimaan">3</td><td><input type="text" value="UD. BIRU JAYA" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Sayuran Hijau (Bayam & Wortel)" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="153.45"></td><td><input type="text" value="Kg"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
+                                        <tr><td class="row-no-penerimaan">4</td><td><input type="text" value="UD. DEA ANJANI" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Minyak Goreng Kemasan" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="40.92"></td><td><input type="text" value="Liter"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
+                                        <tr><td class="row-no-penerimaan">5</td><td><input type="text" value="KOPDES MP" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="Bumbu Dapur & Rempah Pilihan" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value="30.69"></td><td><input type="text" value="Kg"></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
                                         <!-- Baris 6 s.d 20 kosong -->
                                         <tr><td class="row-no-penerimaan">6</td><td><input type="text" value="" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value=""></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
                                         <tr><td class="row-no-penerimaan">7</td><td><input type="text" value="" style="text-align: left; padding-left: 5px;"></td><td><input type="text" value="" style="text-align: left; padding-left: 5px;"></td><td><input type="number" value=""></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td><input type="text" value=""></td><td class="no-print"><button class="btn-del-row" onclick="hapusBarisFormPenerimaan(this)">Hapus</button></td></tr>
@@ -1578,9 +1581,9 @@
             let isLogged = sessionStorage.getItem('sppg_logged_in');
             let overlay = document.getElementById('loginOverlay');
             if (isLogged === 'true') {
-                overlay.style.display = 'none';
+                if(overlay) overlay.style.display = 'none';
             } else {
-                overlay.style.display = 'flex';
+                if(overlay) overlay.style.display = 'flex';
             }
         }
 
@@ -1605,6 +1608,119 @@
                 document.getElementById('loginPass').value = '';
                 document.getElementById('loginOverlay').style.display = 'flex';
             }
+        }
+
+        function toggleSubMenu(menuKey) {
+            let btn = document.getElementById('btn-toggle-' + menuKey);
+            let container = document.getElementById('sub-' + menuKey + '-container');
+            if(btn && container) {
+                btn.classList.toggle('open');
+                container.classList.toggle('open');
+            }
+        }
+
+        function toggleMobileSidebar() {
+            document.getElementById('appSidebar').classList.toggle('mobile-open');
+        }
+
+        function bukaModul(evt, idModul) {
+            document.querySelectorAll('.tab-module').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('.menu-btn, .sub-menu-btn').forEach(b => b.classList.remove('active'));
+            
+            let targetModul = document.getElementById(idModul);
+            if(targetModul) targetModul.classList.add('active');
+            if(evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+
+            if(idModul === 'modul-siswa') updateDropdownInstansi('siswa');
+            if(idModul === 'modul-guru') updateDropdownInstansi('guru');
+            if(idModul === 'modul-posyandu') updateDropdownInstansi('posyandu');
+            if(idModul === 'modul-bast') {
+                populateBastLokasiOptions();
+                setTomorrowDateBast();
+            }
+            if(idModul === 'modul-sj3b' || idModul === 'modul-sjsekolah') {
+                populateSjDropdowns();
+                setTomorrowDateBast();
+            }
+            if(idModul === 'modul-kalkulator-bahan') {
+                hitungKalkulatorBahan();
+            }
+            if(idModul === 'modul-form-penerimaan') {
+                setTomorrowDateBast();
+            }
+            if(window.innerWidth <= 992) {
+                document.getElementById('appSidebar').classList.remove('mobile-open');
+            }
+        }
+
+        // FUNGSI BUAT SEMUA BAST OTOMATIS (MENGGABUNGKAN SEKOLAH & POSYANDU)
+        function buatSemuaBastOtomatis() {
+            let container = document.getElementById('sheetsContainerBast');
+            if (!container) return;
+
+            let daftarLokasi = [];
+
+            // 1. Kumpulkan semua Sekolah / Madrasah dari rekap PM
+            document.querySelectorAll('#table-pm-sekolah tbody tr').forEach(row => {
+                let textInputs = row.querySelectorAll('input[type="text"]');
+                if (textInputs.length > 0) {
+                    let namaSekolah = textInputs[textInputs.length - 1].value.trim();
+                    if (namaSekolah) daftarLokasi.push(namaSekolah);
+                }
+            });
+
+            // 2. Kumpulkan semua Posyandu (B3) dari rekap B3
+            document.querySelectorAll('#table-pm-b3 tbody tr').forEach(row => {
+                let inputNama = row.querySelector('input[type="text"]');
+                if (inputNama && inputNama.value.trim()) {
+                    daftarLokasi.push(inputNama.value.trim());
+                }
+            });
+
+            if (daftarLokasi.length === 0) {
+                alert('❌ Tidak ada data sekolah atau posyandu ditemukan.');
+                return;
+            }
+
+            // Ambil elemen template sheet pertama
+            let templateSheet = container.firstElementChild.cloneNode(true);
+            container.innerHTML = '';
+
+            daftarLokasi.forEach((lokasi, index) => {
+                let newSheet = templateSheet.cloneNode(true);
+                newSheet.id = 'sheet-bast-' + (index + 1);
+
+                let btnDel = newSheet.querySelector('.btn-del-sheet');
+                if (btnDel) {
+                    btnDel.style.display = index === 0 ? 'none' : 'block';
+                }
+
+                container.appendChild(newSheet);
+
+                let savedBgnLogo = localStorage.getItem('sppg_bgn_logo');
+                if (savedBgnLogo) {
+                    let img = newSheet.querySelector('.logo-bgn-preview');
+                    let span = newSheet.querySelector('.logo-placeholder-text');
+                    if (img) { img.src = savedBgnLogo; img.style.display = 'block'; }
+                    if (span) { span.style.display = 'none'; }
+                }
+            });
+
+            // Sinkronkan pilihan opsi dan tanggal
+            populateBastLokasiOptions();
+            setTomorrowDateBast();
+
+            // Set nilai spesifik lokasi, PIC/Kader, dan jumlah porsi
+            let allSheets = container.querySelectorAll('.sheet');
+            allSheets.forEach((sheet, index) => {
+                let selectLokasi = sheet.querySelector('.select-lokasi');
+                if (selectLokasi && daftarLokasi[index]) {
+                    selectLokasi.value = daftarLokasi[index];
+                    updateDataLokasiBast(selectLokasi);
+                }
+            });
+
+            alert(`✅ Berhasil membuat ${daftarLokasi.length} Berita Acara Serah Terima secara otomatis untuk seluruh Sekolah & Posyandu!`);
         }
 
         // Handler Logo SPPG (Aplikasi)
@@ -1712,7 +1828,6 @@
             simpanDataAplikasi();
         }
 
-        // KONFIGURASI GOOGLE APPS SCRIPT (Bisa diisi langsung di sini atau lewat tombol "URL Cloud" di aplikasi)
         const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxC7O16o2YIWmKTIUq2LeiZ0a4yDPqbY0WtJuXe3fSRLl5NCpzfGpVoAjHX1noirq0v/exec";
 
         function getAppsScriptUrl() {
@@ -1759,7 +1874,6 @@
                     else opt.removeAttribute('selected');
                 });
             });
-
             const dataSimpan = {
                 htmlPmSekolah: document.querySelector('#table-pm-sekolah tbody').innerHTML,
                 htmlPmB3: document.querySelector('#table-pm-b3 tbody').innerHTML,
@@ -1779,13 +1893,12 @@
                 appLogo: localStorage.getItem('sppg_app_logo') || '',
                 bgnLogo: localStorage.getItem('sppg_bgn_logo') || ''
             };
-
             localStorage.setItem('sppg_sukaraja_data_v37', JSON.stringify(dataSimpan));
 
             const scriptUrl = getAppsScriptUrl();
             if (!scriptUrl) {
                 updateCloudBadge('local', 'Tersimpan Lokal');
-                alert('✅ Data berhasil disimpan di perangkat! (Atur "URL Cloud" di pojok kanan atas untuk sinkronisasi ke Google Sheets)');
+                alert('✅ Data berhasil disimpan di perangkat!');
                 return;
             }
 
@@ -1798,7 +1911,7 @@
                 const result = await response.json();
                 if (result.status === 'success') {
                     updateCloudBadge('online', 'Tersinkronisasi Cloud');
-                    alert('✅ Data & Pengaturan Berhasil Disimpan ke Google Sheets (Cloud) & Perangkat!');
+                    alert('✅ Data Berhasil Disimpan ke Google Sheets (Cloud) & Perangkat!');
                 } else {
                     throw new Error(result.message || 'Gagal menyimpan');
                 }
@@ -1860,11 +1973,11 @@
                     hitungTotalPmSekolah();
                     hitungTotalB3();
                     perbaruiNomorPic();
+                    generateQRCode();
                     hitungGiziGroup(1);
                     hitungGiziGroup(2);
                     hitungGiziGroup(3);
                     hitungKalkulatorBahan();
-                    generateQRCode();
                 }
                 updateCloudBadge('online', 'Terhubung Cloud');
             } catch (e) {
@@ -2106,36 +2219,26 @@
         }
 
         function setTomorrowDateBast() {
-			let d = new Date();
-			d.setDate(d.getDate() + 1); // Mengambil tanggal hari berikutnya (besok)
-			
-			const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-			const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-			
-			let hari = days[d.getDay()];
-			let tanggal = d.getDate();
-			let bulan = months[d.getMonth()];
-			let tahun = d.getFullYear();
+            let d = new Date();
+            d.setDate(d.getDate() + 1);
+            
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            
+            let hari = days[d.getDay()];
+            let tanggal = d.getDate();
+            let bulan = months[d.getMonth()];
+            let tahun = d.getFullYear();
 
-			// Mengisi otomatis hari, tanggal, bulan, dan tahun besok ke Berita Acara (BAST)
-			document.querySelectorAll('.auto-hari').forEach(el => {
-				el.value = hari;
-			});
-			document.querySelectorAll('.auto-tanggal').forEach(el => {
-				el.value = tanggal;
-			});
-			document.querySelectorAll('.auto-bulan').forEach(el => {
-				el.value = bulan;
-			});
-			document.querySelectorAll('.auto-tahun').forEach(el => {
-				el.value = tahun;
-			});
+            document.querySelectorAll('.auto-hari').forEach(el => { el.value = hari; });
+            document.querySelectorAll('.auto-tanggal').forEach(el => { el.value = tanggal; });
+            document.querySelectorAll('.auto-bulan').forEach(el => { el.value = bulan; });
+            document.querySelectorAll('.auto-tahun').forEach(el => { el.value = tahun; });
 
-			// Mengisi otomatis format penuh (misal: "Rabu, 1 Oktober 2026") pada Surat Jalan 3B dan Surat Jalan Sekolah
-			document.querySelectorAll('.auto-tanggal-full').forEach(el => {
-				el.value = `${hari}, ${tanggal} ${bulan} ${tahun}`;
-			});
-		}
+            document.querySelectorAll('.auto-tanggal-full').forEach(el => {
+                el.value = `${hari}, ${tanggal} ${bulan} ${tahun}`;
+            });
+        }
 
         function populateBastLokasiOptions() {
             let optionsHtml = '<option value="" disabled selected>-- Pilih Sekolah atau Posyandu --</option>';
@@ -2201,7 +2304,6 @@
             });
         }
 
-        // SINKRONISASI POSYANDU 3B DENGAN KOLOM ORLEP (TIDAK MASUK JUMLAH UTAMA)
         function updateDataPosyandu(selectEl) {
             let sheet = selectEl.closest('.sheet');
             let namaPos = selectEl.value;
@@ -2235,7 +2337,6 @@
             hitungTotalSj3b(sheet.querySelector('.val-porsi-terima'));
         }
 
-        // SINKRONISASI SEKOLAH DENGAN PEMBAGIAN MI/SD (1-3, 4-6) DAN KOLOM ORLEP (TIDAK MASUK JUMLAH UTAMA)
         function autofillPorsiSjSekolah(selectEl) {
             let sheet = selectEl.closest('.sheet');
             let namaSekolah = selectEl.value.trim().toUpperCase();
@@ -2569,46 +2670,6 @@
             populateSjDropdowns();
         }
 
-        function toggleSubMenu(menuKey) {
-            let btn = document.getElementById('btn-toggle-' + menuKey);
-            let container = document.getElementById('sub-' + menuKey + '-container');
-            if(btn && container) {
-                btn.classList.toggle('open');
-                container.classList.toggle('open');
-            }
-        }
-
-        function toggleMobileSidebar() {
-            document.getElementById('appSidebar').classList.toggle('mobile-open');
-        }
-
-        function bukaModul(evt, idModul) {
-            document.querySelectorAll('.tab-module').forEach(m => m.classList.remove('active'));
-            document.querySelectorAll('.menu-btn, .sub-menu-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(idModul).classList.add('active');
-            evt.currentTarget.classList.add('active');
-            if(idModul === 'modul-siswa') updateDropdownInstansi('siswa');
-            if(idModul === 'modul-guru') updateDropdownInstansi('guru');
-            if(idModul === 'modul-posyandu') updateDropdownInstansi('posyandu');
-            if(idModul === 'modul-bast') {
-                populateBastLokasiOptions();
-                setTomorrowDateBast();
-            }
-            if(idModul === 'modul-sj3b' || idModul === 'modul-sjsekolah') {
-                populateSjDropdowns();
-                setTomorrowDateBast();
-            }
-            if(idModul === 'modul-kalkulator-bahan') {
-                hitungKalkulatorBahan();
-            }
-            if(idModul === 'modul-form-penerimaan') {
-                setTomorrowDateBast();
-            }
-            if(window.innerWidth <= 992) {
-                document.getElementById('appSidebar').classList.remove('mobile-open');
-            }
-        }
-
         function hitungTotalPmSekolah() {
             let totS = 0, totG = 0;
             document.querySelectorAll('#table-pm-sekolah tbody tr').forEach(row => {
@@ -2824,7 +2885,6 @@
         }
         function hapusHalamanDocBahan(btn) { btn.closest('.sheet').remove(); }
         
-        // HANYA MENGHITUNG KATEGORI UTAMA (BALITA/BUMIL/BUSUI/SISWA/GURU), ORLEP TIDAK DIJUMLAHKAN
         function hitungTotalSj3b(el) {
             let sheet = el.closest('.sheet');
             let t1 = 0; 
@@ -2853,7 +2913,6 @@
         }
         function hapusBarisSjSekolah(btn) { btn.closest('tr').remove(); }
         
-        // HANYA MENGHITUNG KATEGORI UTAMA (SISWA/GURU), ORLEP TIDAK DIJUMLAHKAN
         function hitungTotalSjSekolah(el) {
             let sheet = el.closest ? el.closest('.sheet') : el;
             let t1 = 0; 
@@ -2864,16 +2923,15 @@
             sheet.querySelector('.tp2').innerText = t2;
         }
 
-        // FUNGSI UPDATE LOKASI BAST DENGAN LOKASI DAN PENGAMBILAN PIC BERSIH
         function updateDataLokasiBast(selectEl) {
             let opt = selectEl.options[selectEl.selectedIndex];
+            if (!opt) return;
             let sheet = selectEl.closest('.sheet');
             let namaInstansi = (opt.value || '').trim().toUpperCase();
             let jumlahPorsi = opt.getAttribute('data-jumlah') || '0';
 
-            let namaPic = ''; // Inisialisasi kosong (TIDAK menggunakan nama sekolah/instansi lagi)
+            let namaPic = '';
 
-            // 1. Cari nama PIC di Modul "DATA PIC & REKENING" (#table-pic) untuk Sekolah/Madrasah
             let rowsPic = document.querySelectorAll('#table-pic tbody tr');
             rowsPic.forEach(row => {
                 let inputSekolah = row.querySelector('td:nth-child(2) input');
@@ -2888,7 +2946,6 @@
                 }
             });
 
-            // 2. Jika tidak ditemukan di data PIC (misal: lokasi Posyandu), cari di "DATA POSYANDU B3" (#table-master-posyandu)
             if (!namaPic) {
                 let rowsPos = document.querySelectorAll('#table-master-posyandu tbody tr');
                 rowsPos.forEach(row => {
@@ -2905,7 +2962,6 @@
                 });
             }
 
-            // Set nilai ke input Pihak Kedua dan Tempat TTD Pihak Kedua
             sheet.querySelector('.txt-nama-pihak2').value = namaPic;
             sheet.querySelector('.txt-nama-kepsek-ttd').innerText = namaPic || '-';
             sheet.querySelector('.input-jumlah').value = jumlahPorsi;
@@ -2918,7 +2974,174 @@
         function syncJumlahBast(inputEl) {
             inputEl.closest('.sheet').querySelector('.input-jumlah-terima').value = inputEl.value;
         }
+		// PEMETAAN TETAP DRIVER BERDASARKAN LOKASI
+		const mappingDriverSppg = {
+			"RA AL-KHAERIYAH NW RAJAK": "SAEFULLAH & ALAMSYAH",
+			"TKN 1 PRAYA TIMUR": "MUHAMMAD IZZUDIN & MAHNAN",
+			"TKN 6 PRAYA TIMUR": "SAEFULLAH & ALAMSYAH",
+			"TKN 7 PRAYA TIMUR": "SAEFULLAH & ALAMSYAH",
+			"MI AL-KHAIRIYAH NW RAJAK": "SAEFULLAH & ALAMSYAH",
+			"SDN SONGKOK": "M. IZZUDIN LUTHFI & SAEFULLAH",
+			"MTs AL KHAIRIYAH NW RAJAK PUTRI": "SAEFULLAH & ALAMSYAH",
+			"MTs AL KHAIRIYAH NW RAJAK PUTRA": "SAEFULLAH & ALAMSYAH",
+			"SMP ISLAM WALIATALATTOP": "SAEFULLAH & ALAMSYAH",
+			"SMPN 1 PRAYA TIMUR": "MUHAMMAD IZZUDIN & MAHNAN",
+			"SMK NUR DHARMA HUSADA": "MUHAMMAD IZZUDIN & MAHNAN",
+			"MA AL KHAIRIYAH NW RAJAK PUTRI": "SAEFULLAH & ALAMSYAH",
+			"MA AL KHAIRIYAH NW RAJAK PUTRA": "SAEFULLAH & ALAMSYAH",
+			"SLB LOMBOK TENGAH": "MUHAMMAD IZZUDIN & MAHNAN",
+			"SRIKANDI (SUKARAJA 1)": "SAEFULLAH & ALAMSYAH",
+			"MELATI (MONTONG BILE)": "SAEFULLAH & ALAMSYAH",
+			"MEKAR SARI (KARANG KATON)": "MUHAMMAD IZZUDIN & MAHNAN",
+			"MEKAR JAYA (RAJEK)": "SAEFULLAH & ALAMSYAH",
+			"SEKAR WANGI (SONGKOK)": "SAEFULLAH & ALAMSYAH",
+			"SENANDUNG RIA (SELANDUNG)": "MUHAMMAD IZZUDIN & MAHNAN"
+		};
 
+		// FUNGSI BUAT SEMUA SURAT JALAN POSYANDU (3B) OTOMATIS
+		function buatSemuaSj3bOtomatis() {
+			let container = document.getElementById('sheetsContainerSj3b');
+			if (!container) return;
+
+			let daftarPosyandu = [];
+			document.querySelectorAll('#table-pm-b3 tbody tr').forEach(row => {
+				let inputNama = row.querySelector('input[type="text"]');
+				if (inputNama && inputNama.value.trim()) {
+					daftarPosyandu.push(inputNama.value.trim());
+				}
+			});
+
+			if (daftarPosyandu.length === 0) {
+				alert('❌ Tidak ada data posyandu ditemukan.');
+				return;
+			}
+
+			let templateSheet = container.firstElementChild.cloneNode(true);
+			container.innerHTML = '';
+
+			daftarPosyandu.forEach((posyandu, index) => {
+				let newSheet = templateSheet.cloneNode(true);
+				newSheet.id = 'sheet-sj3b-' + (index + 1);
+
+				let btnDel = newSheet.querySelector('.btn-del-sheet');
+				if (btnDel) {
+					btnDel.style.display = index === 0 ? 'none' : 'block';
+				}
+				container.appendChild(newSheet);
+
+				let savedBgnLogo = localStorage.getItem('sppg_bgn_logo');
+				if (savedBgnLogo) {
+					let img = newSheet.querySelector('.logo-bgn-preview');
+					let span = newSheet.querySelector('.logo-placeholder-text');
+					if (img) { img.src = savedBgnLogo; img.style.display = 'block'; }
+					if (span) { span.style.display = 'none'; }
+				}
+			});
+
+			populateSjDropdowns();
+			setTomorrowDateBast();
+
+			let allSheets = container.querySelectorAll('.sheet');
+			allSheets.forEach((sheet, index) => {
+				let selectPos = sheet.querySelector('.select-posyandu');
+				let namaLokasi = daftarPosyandu[index];
+				if (selectPos && namaLokasi) {
+					selectPos.value = namaLokasi;
+					updateDataPosyandu(selectPos);
+				}
+
+				// Set nama driver sesuai pemetaan tetap dengan aman
+				let selectDriver = sheet.querySelector('.select-driver');
+				if (selectDriver && namaLokasi) {
+					let driverTarget = mappingDriverSppg[namaLokasi.toUpperCase()] || "M. IZZUDIN LUTHFI & SAEFULLAH";
+					
+					// Cek apakah opsi sudah ada, jika belum tambahkan secara otomatis
+					let optionExists = Array.from(selectDriver.options).some(opt => opt.value === driverTarget);
+					if (!optionExists) {
+						let opt = document.createElement('option');
+						opt.value = driverTarget;
+						opt.textContent = driverTarget;
+						selectDriver.appendChild(opt);
+					}
+					selectDriver.value = driverTarget;
+				}
+			});
+
+			alert(`✅ Berhasil membuat ${daftarPosyandu.length} Surat Jalan Posyandu (3B) secara otomatis lengkap dengan driver!`);
+		}
+
+		// FUNGSI BUAT SEMUA SURAT JALAN SEKOLAH OTOMATIS
+		function buatSemuaSjSekolahOtomatis() {
+			let container = document.getElementById('sheetsContainerSjSekolah');
+			if (!container) return;
+
+			let daftarSekolah = [];
+			document.querySelectorAll('#table-pm-sekolah tbody tr').forEach(row => {
+				let textInputs = row.querySelectorAll('input[type="text"]');
+				if (textInputs.length > 0) {
+					let namaSekolah = textInputs[textInputs.length - 1].value.trim();
+					if (namaSekolah) daftarSekolah.push(namaSekolah);
+				}
+			});
+
+			if (daftarSekolah.length === 0) {
+				alert('❌ Tidak ada data sekolah ditemukan.');
+				return;
+			}
+
+			let templateSheet = container.firstElementChild.cloneNode(true);
+			container.innerHTML = '';
+
+			daftarSekolah.forEach((sekolah, index) => {
+				let newSheet = templateSheet.cloneNode(true);
+				newSheet.id = 'sheet-sjsek-' + (index + 1);
+
+				let btnDel = newSheet.querySelector('.btn-del-sheet');
+				if (btnDel) {
+					btnDel.style.display = index === 0 ? 'none' : 'block';
+				}
+				container.appendChild(newSheet);
+
+				let savedBgnLogo = localStorage.getItem('sppg_bgn_logo');
+				if (savedBgnLogo) {
+					let img = newSheet.querySelector('.logo-bgn-preview');
+					let span = newSheet.querySelector('.logo-placeholder-text');
+					if (img) { img.src = savedBgnLogo; img.style.display = 'block'; }
+					if (span) { span.style.display = 'none'; }
+				}
+			});
+
+			populateSjDropdowns();
+			setTomorrowDateBast();
+
+			let allSheets = container.querySelectorAll('.sheet');
+			allSheets.forEach((sheet, index) => {
+				let selectSekolah = sheet.querySelector('.select-sekolah-sj');
+				let namaLokasi = daftarSekolah[index];
+				if (selectSekolah && namaLokasi) {
+					selectSekolah.value = namaLokasi;
+					autofillPorsiSjSekolah(selectSekolah);
+				}
+
+				// Set nama driver sesuai pemetaan tetap dengan aman
+				let selectDriver = sheet.querySelector('.select-driver');
+				if (selectDriver && namaLokasi) {
+					let driverTarget = mappingDriverSppg[namaLokasi.toUpperCase()] || "M. IZZUDIN LUTHFI & SAEFULLAH";
+					
+					// Cek apakah opsi sudah ada, jika belum tambahkan secara otomatis
+					let optionExists = Array.from(selectDriver.options).some(opt => opt.value === driverTarget);
+					if (!optionExists) {
+						let opt = document.createElement('option');
+						opt.value = driverTarget;
+						opt.textContent = driverTarget;
+						selectDriver.appendChild(opt);
+					}
+					selectDriver.value = driverTarget;
+				}
+			});
+
+			alert(`✅ Berhasil membuat ${daftarSekolah.length} Surat Jalan Sekolah secara otomatis lengkap dengan driver!`);
+		}
     </script>
 </body>
 </html>
