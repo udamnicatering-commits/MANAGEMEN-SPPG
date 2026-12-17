@@ -391,6 +391,7 @@
                     <button class="sub-menu-btn" onclick="bukaModul(event, 'modul-gizi')">🥗 3. Menu & Gizi</button>
                     <button class="sub-menu-btn" onclick="bukaModul(event, 'modul-kalkulator-bahan')">⚖️ 4. Kalkulator Bahan</button>
                     <button class="sub-menu-btn" onclick="bukaModul(event, 'modul-form-penerimaan')">📝 5. Form Penerimaan</button>
+                    <button class="sub-menu-btn" onclick="bukaModul(event, 'modul-penerimaan-baku-pro')">🚚 6. Penerimaan Bahan Baku</button>
                 </div>
             </nav>
 
@@ -1533,6 +1534,10 @@
                     </div>
                 </div>
 
+                <!-- ==================== MODUL BARU: PENERIMAAN BAHAN BAKU SPPG SUKARAJA 1 (GABUNGAN) ==================== -->
+                <div id="modul-penerimaan-baku-pro" class="tab-module" style="padding: 0; margin: 0; width: 100%; height: calc(100vh - 90px); min-height: 750px;">
+                    <iframe id="iframe-penerimaan-baku" title="Penerimaan Bahan Baku - SPPG Sukaraja 1" style="width: 100%; height: 100%; border: none; border-radius: 10px; background: #f8fafc;" allowfullscreen></iframe>
+                </div>
             </div>
         </main>
     </div>
@@ -3202,23 +3207,4 @@
 
 				// Set nama driver sesuai pemetaan tetap dengan aman
 				let selectDriver = sheet.querySelector('.select-driver');
-				if (selectDriver && namaLokasi) {
-					let driverTarget = mappingDriverSppg[namaLokasi.toUpperCase()] || "M. IZZUDIN LUTHFI & SAEFULLAH";
-					
-					// Cek apakah opsi sudah ada, jika belum tambahkan secara otomatis
-					let optionExists = Array.from(selectDriver.options).some(opt => opt.value === driverTarget);
-					if (!optionExists) {
-						let opt = document.createElement('option');
-						opt.value = driverTarget;
-						opt.textContent = driverTarget;
-						selectDriver.appendChild(opt);
-					}
-					selectDriver.value = driverTarget;
-				}
-			});
-
-			alert(`✅ Berhasil membuat ${daftarSekolah.length} Surat Jalan Sekolah secara otomatis lengkap dengan driver!`);
-		}
-    </script>
-</body>
-</html>
+				if (selectDriver && namaLokas
